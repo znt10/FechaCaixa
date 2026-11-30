@@ -147,6 +147,7 @@
     background:var(--papel);border:2px solid var(--verde);border-radius:18px;
     padding:34px 36px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
   }
+  .preco .sem-cartao{margin:10px 0 0;font-size:13px;color:var(--apagado);}
   .preco .plano{font-size:14px;font-weight:600;color:var(--verde);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;}
   .preco .valor{font-size:clamp(44px,6vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0;}
   .preco .valor small{font-size:18px;font-weight:500;color:var(--apagado);letter-spacing:0;}
@@ -253,10 +254,10 @@
         <h1>Saiba na hora quanto cada loja fez e qual não fechou o caixa.</h1>
         <p>No fim do turno, cada loja fecha o caixa pelo celular em dois minutos. Você abre o painel e vê quanto cada uma fez, o que saiu da gaveta e quem ainda não lançou. Sem caderno, sem foto no WhatsApp, sem somar na mão.</p>
         <div class="acoes">
-          <a class="btn btn-cheio js-whatsapp" href="#contato">Quero usar nas minhas lojas</a>
+          <a class="btn btn-cheio js-whatsapp" data-teste href="#contato">Testar grátis por 14 dias</a>
           <a class="btn btn-vazio" href="#demonstracao">Ver a demonstração</a>
         </div>
-        <p class="preco-curto"><b>R$150 por mês</b> para até 5 lojas.</p>
+        <p class="preco-curto"><b>14 dias grátis</b>, sem cartão. Depois, R$150 por mês para até 5 lojas.</p>
         <ul class="garantias">
           <li>Funciona no celular que a loja já tem</li>
           <li>Funcionária não precisa de login</li>
@@ -336,7 +337,8 @@
           <p class="plano">Plano Rede</p>
           <p class="valor">R$150<small> /mês</small></p>
           <p class="lojas">Até 5 lojas</p>
-          <a class="btn btn-cheio js-whatsapp" href="#contato">Quero começar</a>
+          <a class="btn btn-cheio js-whatsapp" data-teste href="#contato">Testar grátis por 14 dias</a>
+          <p class="sem-cartao">Sem cartão. Só paga se continuar.</p>
           <p class="mais-lojas">Tem mais de 5 lojas? <a class="js-whatsapp" href="#contato">Fale com a gente</a> e montamos o valor.</p>
         </div>
         <ul>
@@ -349,7 +351,7 @@
         </ul>
       </div>
       <ol class="comecar">
-        <li><b>Você chama no WhatsApp</b><span>Conta quantas lojas tem e como fecha o caixa hoje.</span></li>
+        <li><b>Você pede o teste grátis</b><span>Chama no WhatsApp e conta quantas lojas tem e como fecha o caixa hoje.</span></li>
         <li><b>A gente configura com você</b><span>Cadastramos lojas, funcionários e quem pode retirar dinheiro.</span></li>
         <li><b>As lojas recebem o código</b><span>O celular do balcão entra uma vez e já pode fechar o turno.</span></li>
       </ol>
@@ -397,8 +399,12 @@
           <p>Não precisa migrar nada para começar: as lojas passam a fechar pelo FechaCaixa a partir do próximo turno. Se precisar, você lança turnos antigos pelo painel.</p>
         </details>
         <details>
+          <summary>Como funciona o teste grátis?</summary>
+          <p>São 14 dias com tudo liberado, sem cartão. A gente configura as suas lojas com você. Se gostar, segue no plano de R$150 por mês. Se não, é só não pagar.</p>
+        </details>
+        <details>
           <summary>Como eu começo?</summary>
-          <p>Chame no WhatsApp. A gente cadastra as suas lojas e funcionários com você e passa o código de acesso para os celulares das lojas.</p>
+          <p>Toque em "Testar grátis por 14 dias" e chame no WhatsApp. A gente cadastra as suas lojas e funcionários com você e passa o código de acesso para os celulares das lojas.</p>
         </details>
         <details>
           <summary>Tenho mais de 5 lojas. Quanto fica?</summary>
@@ -409,9 +415,9 @@
 
     <section class="final" id="contato">
       <h2>Feche o caixa de hoje já pelo FechaCaixa</h2>
-      <p>Chame no WhatsApp: a gente configura as suas lojas com você.</p>
+      <p>Teste grátis por 14 dias: chame no WhatsApp e a gente configura as suas lojas com você.</p>
       <div class="acoes">
-        <a class="btn btn-cheio js-whatsapp" href="#contato">Chamar no WhatsApp</a>
+        <a class="btn btn-cheio js-whatsapp" data-teste href="#contato">Testar grátis por 14 dias</a>
         <a class="btn btn-vazio" href="https://fechacaixa.io/login">Já sou cliente</a>
       </div>
     </section>
@@ -423,16 +429,19 @@
   </footer>
 </div>
 
-<a class="btn btn-cheio cta-fixo js-whatsapp" href="#contato">Quero usar nas minhas lojas</a>
+<a class="btn btn-cheio cta-fixo js-whatsapp" data-teste href="#contato">Testar grátis por 14 dias</a>
 
 <script>
   // Número do WhatsApp de vendas: só DDI+DDD+número, sem espaço nem traço.
   var WHATSAPP = "";
   var MENSAGEM = "Olá! Vi o site do FechaCaixa e quero saber mais para as minhas lojas.";
+  // Os botões de teste (data-teste) já pedem os 14 dias grátis.
+  var MENSAGEM_TESTE = "Olá! Quero testar o FechaCaixa grátis por 14 dias nas minhas lojas.";
   if (WHATSAPP) {
-    var link = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAGEM);
     document.querySelectorAll(".js-whatsapp").forEach(function (a) {
-      a.href = link; a.target = "_blank"; a.rel = "noopener";
+      var texto = a.hasAttribute("data-teste") ? MENSAGEM_TESTE : MENSAGEM;
+      a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+      a.target = "_blank"; a.rel = "noopener";
     });
   }
 
