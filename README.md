@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/media/capa.jpg" alt="FechaCaixa: o caixa de todas as lojas, do celular ao painel" width="100%">
+</p>
+
 <div align="center">
 
 # FechaCaixa
@@ -13,6 +17,8 @@ fez, o que falta lançar, para onde foi o dinheiro, e corrige o que veio errado.
 [![NF-e](https://img.shields.io/badge/notas-NF--e%20XML-0B7285?style=flat-square)](#notas-fiscais)
 [![License](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](#licença)
 
+[Ver funcionando](#veja-funcionando) &middot;
+[Novidades](#novidades) &middot;
 [Backend](https://github.com/znt10/FechaCaixa-back) &middot;
 [Frontend](https://github.com/znt10/FechaCaixa-front) &middot;
 [Quick start](#quick-start)
@@ -33,6 +39,49 @@ fez, o que falta lançar, para onde foi o dinheiro, e corrige o que veio errado.
 
 ---
 
+## Veja funcionando
+
+<table>
+  <tr>
+    <td align="center" width="30%"><b>📱 A loja lança o turno</b></td>
+    <td align="center"><b>🖥️ A gerência confere e acompanha</b></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src="docs/media/formulario-da-loja.gif" alt="O celular da loja digita o código da empresa, preenche o fechamento do turno, confere e envia" width="100%"></td>
+    <td valign="top"><img src="docs/media/painel-da-gerencia.gif" alt="O painel: total do dia, correção por loja, gráficos do mês, custos e margem e gráficos dos comprovantes" width="100%"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub>Código da empresa uma vez só → loja, turno, formas de pagamento, troco, vendas por item e despesas → conferência antes de enviar.</sub></td>
+    <td valign="top"><sub>Login → total do dia e loja que falta lançar → correção por loja → gráficos do mês → custos e margem → para onde foi o dinheiro.</sub></td>
+  </tr>
+</table>
+
+> As telas usam dados de demonstração de uma empresa fictícia
+> ("Salgaderia Primavera").
+
+---
+
+## Novidades
+
+O que entrou por último (novembro e dezembro de 2026):
+
+| Quando | O que mudou |
+|---|---|
+| 19/12 | **Gráficos dos comprovantes em pizza** — rosca por grupo, com as categorias, e uma rosca por loja |
+| 18/12 | **Desativar arquiva, excluir só no arquivado** — catálogo, gerentes e funcionários: o histórico não some por engano |
+| 18/12 | **Troco no fechamento** — pergunta opcional, ligada por empresa; o valor fica anotado e não muda o total |
+| 15/12 | **Comprovantes**: totais por grupo, categorias editáveis e a categoria tirada do assunto do e-mail |
+| 14/12 | **Página inicial pública e SEO** — título, descrição, prévia do link no WhatsApp e sitemap |
+| 11/12 | **Custos e margem** — insumos, ficha técnica, custo e margem de cada produto, **lucro do mês**, **estoque**, **compras pelo QR Code do cupom (NFC-e)** e **produção** |
+| 11/12 | **Primeiros passos** — um roteiro no primeiro acesso do painel |
+| 11/12 | **Preview** — banco, API e front da branch `preview` num endereço só, para testar antes da `main` |
+| 10/12 | **Custos fixos** — débito automático, aviso de vencimento e *Marcar como pago* sem comprovante |
+| 10/12 | Conta de consumo: o endereço do imóvel é lido e escolhe a loja |
+| 04/12 | **Delivery**, **caixa de e-mail própria da empresa** e **sócio de várias empresas** (só leitura) |
+| 26/11 | **Modo supermercado** (fechamento por caixa) e **loja pequena** (sem gerente, lança no nome da empresa) |
+
+---
+
 ## Em resumo
 
 Loja pequena fecha o caixa no caderno: quanto entrou em dinheiro, em cartão e
@@ -44,9 +93,12 @@ perguntar a ninguém por que a conta não bateu.
 |---|---|
 | 📱 **Formulário sem login** | o celular da loja entra uma vez com o código da empresa e vira o caixa daquele balcão |
 | 🕐 **Turno a turno** | manhã e tarde nos dias comuns; domingo e feriado são um turno só, com feriados nacionais calculados |
-| 🧾 **Saídas separadas** | retirada, despesa, consumo dos funcionários e desperdício de salgados — cada um no seu lugar |
+| 🧾 **Saídas separadas** | retirada, despesa, consumo dos funcionários e desperdício de salgados — cada um no seu lugar; o troco fica anotado à parte |
 | 📊 **Painel da gerência** | por loja, por período, com gráficos, planilha para exportar e o que ainda falta lançar |
 | 📄 **Notas fiscais** | importa o XML da NF-e, e a mesma nota não entra duas vezes |
+| 💰 **Custos e margem** | ficha técnica de cada produto, lucro do mês, estoque, compras pelo cupom e produção |
+| 🧾 **Comprovantes e boletos** | comprovantes lidos do e-mail (a leitura do arquivo é feita pelo Claude), custos fixos do mês e boletos a pagar |
+| 🛵 **Delivery** | quanto cada loja recebeu de cada plataforma de entrega no mês |
 | 🏢 **Várias empresas** | cada uma com as suas lojas, funcionários e código de acesso — isoladas na API, não só na tela |
 
 **Stack:** Django + DRF + Celery + MySQL no backend, Next.js 16 + TypeScript no
@@ -87,23 +139,63 @@ Antes de enviar, o formulário mostra uma **revisão** com o total do turno.
 | **Fechamentos** | o que foi lançado; conferir, corrigir, cancelar ou lançar um turno retroativo |
 | **Por loja** | quanto cada loja fez no período e quais turnos ainda não chegaram |
 | **Saídas** | retiradas (e quem retirou), despesas, consumo por funcionário, desperdício por salgado |
-| **Gráficos** | a evolução do período |
+| **Gráficos** | formas de pagamento por loja, turno e período, em rosca ou colunas |
 | **Notas fiscais** | as NF-e importadas, por loja e por plano de contas |
-| **Catálogo** | os salgados da empresa, para o desperdício ser contado por item |
+| **Custos** | lucro do mês, custo × preço × margem de cada produto, insumos, estoque, compras e produção |
+| **Comprovantes** | os gastos lidos do e-mail ou enviados pelo site, com categoria, loja e gráficos |
+| **Custos fixos** | aluguel, energia, internet: o que já foi pago no mês e o que está atrasado |
+| **Boletos** | o que a loja fotografou para pagar, a pagar e pagos |
+| **Delivery** | o mês de cada loja em cada plataforma de entrega |
+| **Catálogo** | os salgados da empresa, para vendas e desperdício serem contados por item |
 | **Empresa** | código de acesso, lojas (com CNPJ), funcionários, quem pode retirar dinheiro, aparelhos conectados |
 
-Três perfis, e a fronteira mora na API:
+Quatro perfis, e a fronteira mora na API:
 
 | Grupo | O que alcança |
 |---|---|
 | `Admin` | tudo, mais o Django Admin |
 | `Gerente` | a própria empresa — e o painel |
 | `Funcionario` | o painel: vê, confere e corrige. Não administra a empresa |
+| `Socio` | só consulta, mas todas as empresas do grupo dele num login só |
 
 O isolamento por empresa está no `get_queryset` de cada ViewSet: quem chamar a
 API direto continua vendo só a própria conta. E cada rota que o funcionário
 **não** pode alcançar tem um teste próprio — afrouxar uma delas quebra a suíte
 em vez de virar notícia.
+
+---
+
+## Telas
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/painel.png" alt="Painel do dia"><br><sub><b>Painel</b> — total do dia e quem falta lançar</sub></td>
+    <td width="50%"><img src="docs/media/por-loja.png" alt="Correção por loja"><br><sub><b>Por loja</b> — abrir o turno e corrigir</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/graficos.png" alt="Gráficos do mês"><br><sub><b>Gráficos</b> — formas de pagamento por dia</sub></td>
+    <td><img src="docs/media/saidas.png" alt="Saídas"><br><sub><b>Saídas</b> — para onde foi o dinheiro da gaveta</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/custos-produtos.png" alt="Custos e margem por produto"><br><sub><b>Custos e margem</b> — custo, preço e margem de cada produto</sub></td>
+    <td><img src="docs/media/custos.png" alt="Lucro do mês"><br><sub><b>Lucro do mês</b> — vendas do fechamento × margem da ficha</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/comprovantes-graficos.png" alt="Gráficos dos comprovantes"><br><sub><b>Comprovantes</b> — rosca por grupo e por loja</sub></td>
+    <td><img src="docs/media/boletos.png" alt="Boletos a pagar"><br><sub><b>Boletos</b> — vencidos e a vencer</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/delivery.png" alt="Delivery do mês"><br><sub><b>Delivery</b> — cada loja em cada plataforma</sub></td>
+    <td><img src="docs/media/empresa.png" alt="Tela da empresa"><br><sub><b>Empresa</b> — código de acesso, lojas e formulário</sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/media/m-escolha.png" alt="Escolha do aparelho" width="24%">
+  <img src="docs/media/m-codigo.png" alt="Código da empresa" width="24%">
+  <img src="docs/media/m-formulario.png" alt="Formulário do turno" width="24%">
+</p>
+<p align="center"><sub>O formulário no celular da loja: escolher o uso do aparelho, digitar o código da empresa uma vez e lançar o turno.</sub></p>
 
 ---
 
@@ -254,7 +346,8 @@ cd frontend/frontend && npm test
 ## Tecnologias
 
 **Backend** — Python 3.12, Django 6, Django REST Framework, SimpleJWT (cookie
-HTTP-only), drf-spectacular, Celery + Redis, MySQL, openpyxl (planilha), Docker Compose
+HTTP-only), drf-spectacular, Celery + Redis, MySQL, openpyxl (planilha), API do
+Claude (leitura de comprovantes e boletos), Docker Compose
 
 **Frontend** — Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4,
 HeroUI, TanStack Query, Zustand, Vitest
